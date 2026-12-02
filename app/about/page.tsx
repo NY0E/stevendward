@@ -16,6 +16,18 @@ const credentials = [
     detail: "Project Management Professional",
   },
   {
+    name: "CompTIA Security+",
+    detail: "Security fundamentals certification",
+  },
+  {
+    name: "CompTIA Network+",
+    detail: "Networking fundamentals certification",
+  },
+  {
+    name: "Anthropic AI Fluency",
+    detail: "Working with AI effectively, ethically, and safely",
+  },
+  {
     name: "FAA Part 107",
     detail: "Certified remote pilot for commercial drone operations",
   },
@@ -76,12 +88,13 @@ export default function AboutPage() {
         </p>
         <p>
           Outside of work, I build and ship{" "}
-          <span className="mark-hilite">AI-powered learning tools</span>. My
+          <span className="mark-hilite">AI-powered learning tools</span> by
+          directing AI coding agents. I&apos;m not a software engineer. I
+          decide what gets built, test it, and decide whether it ships. My
           Ready line of apps helps amateur radio operators: QRZReady preps them
           for the FCC license exams, CWReady teaches Morse code as sounds
           instead of dots and dashes, and NATOReady drills the phonetic
-          alphabet until it becomes reflex. I designed, coded, and deployed
-          each one end to end.
+          alphabet until it becomes reflex.
         </p>
         <p>
           I also teach on camera. On{" "}

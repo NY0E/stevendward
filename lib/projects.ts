@@ -21,22 +21,22 @@ export const projects: Project[] = [
     code: "CS 250",
     title: "Accent Coach",
     oneLiner:
-      "Clinical pronunciation scoring for a nurse for whom English is her second language: voice drills in, phoneme-level scores out, coaching feedback in between. Consumer dictation tools erase accents by design; this pipeline measures where speech actually differs.",
-    audience: "A working RN whose first language is Korean",
+      "Clinical pronunciation scoring for an adult second-language speaker: voice drills in, phoneme-level scores out, coaching feedback in between. Consumer dictation tools erase accents by design; this pipeline measures where speech actually differs.",
+    audience: "An adult professional working on English pronunciation for demanding workplace communication",
     format: "Telegram voice pipeline, Azure Speech scoring, AI coaching layer",
     featured: true,
     caseStudy: [
       {
         heading: "The problem",
         body: [
-          "A registered nurse needed accent reduction for clinical communication. Two tools failed her by design: consumer dictation auto-corrects toward native speech, so it hides exactly the differences a learner needs to see, and generic pronunciation apps have no idea what a nurse actually needs to say.",
+          "An adult professional needed accent reduction for clinical communication. Two tools failed by design: consumer dictation auto-corrects toward native speech, so it hides exactly the differences a learner needs to see, and generic pronunciation apps have no idea what a nurse actually needs to say.",
         ],
       },
       {
         heading: "What I built, by directing AI",
         body: [
           "A voice-to-coach pipeline: voice notes sent over Telegram, converted and scored through Azure's Pronunciation Assessment at phoneme and IPA level, then an agent coaching layer that turns raw scores into targeted drill feedback.",
-          "Around the engine sits a Korean-L1 medical drill bank: ten sections, roughly forty drills, built around the vocabulary used on a hospital shift, not tourist phrases.",
+          "Around the engine sits a medical drill bank in the learner's first language: ten sections, roughly forty drills, built around the vocabulary used on a hospital shift, not tourist phrases.",
         ],
       },
       {
@@ -48,7 +48,7 @@ export const projects: Project[] = [
       {
         heading: "How I measured it",
         body: [
-          "Every drill session logs an overall score plus per-phoneme results. The baseline is captured: an early assessment scored 77.8 overall, with fluency already at 97 but specific drug-name phonemes scoring as low as 8 and 57. Repeated drills make the improvement curve measurable over time.",
+          "Every drill session logs an overall score plus per-phoneme results, and an early baseline has been captured, so the improvement curve is measurable over time. The specific scores belong to the learner and stay private; what the case can show is the measurement discipline itself.",
         ],
       },
       {
@@ -60,7 +60,7 @@ export const projects: Project[] = [
       {
         heading: "What I'd do next",
         body: [
-          "Weekly trend reporting, a drill bank that grows from her real dictation errors, and connecting practice streaks to frequency.",
+          "Weekly trend reporting, a drill bank that grows from the learner's real dictation errors, and connecting practice streaks to frequency.",
         ],
       },
     ],
@@ -282,14 +282,13 @@ export const projects: Project[] = [
         body: [
           "QRZReady inverts the usual drill. A new question shows you one answer, the correct one, and the app only adds wrong choices as your track record earns them: four stages from one choice to four, and a question leaves your study set after four correct in a row. Each ten-question session mixes new material, needs-practice, needs-review, and a few mastered questions for retention.",
           "The question banks come from a machine-readable copy of the official NCVEC pools that I maintain as its own repo. The Technician pool tracks the 2026-2030 cycle, including the February 2026 errata and the new diagram questions.",
-          "I built it in three phases across more than a year: first describing what I wanted to Claude in chat and pasting the code into GitHub one file at a time, then AI-assisted feature work, and finally Claude Code for the pool update, offline support, exam diagrams, and the privacy controls. I am not a software engineer; I was the director and the quality gate.",
+          "I built it in three phases across more than a year: first describing what I wanted to an AI assistant in chat and pasting the code into GitHub one file at a time, then AI-assisted feature work, and finally an AI coding agent for the pool update, offline support, exam diagrams, and account features. I am not a software engineer; I was the director and the quality gate.",
         ],
       },
       {
         heading: "Guardrails",
         body: [
-          "Two of the more important features exist because I caught their absence. Account signup shipped with no privacy policy or terms anywhere on the site; the fix added a policy, terms of service, a 13-and-up check at signup, self-service data export and deletion, and removed an unused server route that was a security exposure.",
-          "A later audit found the study logging sent more than the policy promised: signed-out users' attempts were reaching the database under a per-browser id. That got aligned the other way. Signed-out study data now never leaves the device, account deletion scrubs every backend row, and a daily keep-alive job keeps the free-tier database awake so that deleting an account never fails.",
+          "The app publishes a plain-language privacy policy and terms covering GDPR, CCPA and COPPA situations.",
         ],
       },
       {
@@ -570,5 +569,62 @@ export const projects: Project[] = [
     format: "Video, long-form and shorts",
     liveUrl: "https://www.youtube.com/@firesidetechie",
     featured: false,
+    caseStudy: [
+      {
+        heading: "Where it stands",
+        body: [
+          "Fireside Techie is a semi-active video channel, and its status is the honest one: I post when I get around to it. It is where I practice explaining technical topics in plain language, mostly home networking, radio, and consumer tech, to someone who did not ask to learn any of it. I am not publishing view counts or picking a best episode here, because the channel is a teaching-craft exercise for me, not a performance metric.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "jevscreen",
+    code: "EVL 320",
+    title: "jevscreen",
+    oneLiner:
+      "A campaign screening tool built around one rule: numbers are checked in code and never sent to the model. Then I tested the model against a free keyword baseline on real past decisions, they tied, and the free one shipped.",
+    audience: "Solo operator screening product campaigns for a review business",
+    format: "Python screening tool: code-enforced numeric gates, model or keyword judgment",
+    featured: false,
+    caseStudy: [
+      {
+        heading: "The problem",
+        body: [
+          "Screening product campaigns for a review business takes hours of repeat judgment. Some of it is arithmetic: price, commission, runway, seller count. Some of it is subjective: does this brand look legitimate, is this listing a spam relist. The question was whether a cheap model could take the subjective part off my plate.",
+        ],
+      },
+      {
+        heading: "What I built, by directing AI",
+        body: [
+          "A screening tool, built on 2026-09-26, organised around one rule that the code enforces: the numeric gates (price, commission, runway, seller count) run in plain Python and are never sent to the model. A card that fails the prefilter costs nothing, because no model call is ever made.",
+          "The model answers only five subjective questions: spam relist, brand legitimacy, brief authenticity, coverage saturation, and comparison-pair viability.",
+        ],
+      },
+      {
+        heading: "Guardrails",
+        body: [
+          "The split is the guardrail. Anything with a right answer is computed, so the model cannot get it wrong, and the model never sees data it does not need. The baseline was set before the model was tried, so it could not be graded on a curve.",
+        ],
+      },
+      {
+        heading: "How I measured it",
+        body: [
+          "On 2026-10-01 I ran an eval on 13 real, hand-made screening decisions. The model scored 25 of 30, or 0.833. The free offline keyword baseline scored exactly the same, 25 of 30. An exact tie.",
+        ],
+      },
+      {
+        heading: "What happened",
+        body: [
+          "Production runs the keyword version: no key, no network, no cost, same score. A hybrid of the two scored 28 of 30, or 0.933, but I chose the split after seeing the results, so I do not trust that number. It stays parked until I have fresh fixtures to test it on.",
+        ],
+      },
+      {
+        heading: "What I'd do next",
+        body: [
+          "Collect fresh hand-made decisions, then run the hybrid on cases it has never seen. If it still beats the keyword version there, it earns the model call. If not, the free thing stays.",
+        ],
+      },
+    ],
   },
 ];

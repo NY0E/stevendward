@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 const departments: { prefix: string; label: string }[] = [
   { prefix: "CS", label: "Agents & software" },
   { prefix: "LRN", label: "Learning systems" },
+  { prefix: "EVL", label: "Evaluation" },
   { prefix: "STR", label: "Short-term rental tools" },
   { prefix: "MED", label: "Media" },
 ];

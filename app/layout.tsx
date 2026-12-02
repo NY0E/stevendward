@@ -9,14 +9,15 @@ import SiteFooter from "@/components/SiteFooter";
 export const metadata: Metadata = {
   metadataBase: new URL("https://stevendward.com"),
   title: {
-    default: "Steve Ward · Technical Educator & Builder",
+    default: "Steve Ward · AI Adoption & Enablement",
     template: "%s · Steve Ward",
   },
   description:
-    "I build learning systems that teach people hard things. Fifteen years of teaching, applied to healthcare IT and AI-powered learning tools.",
+    "AI adoption is a teaching problem. Fifteen years of teaching adults, now applied to health IT and to building working AI tools.",
   openGraph: {
-    title: "Steve Ward · Technical Educator & Builder",
-    description: "I build learning systems that teach people hard things.",
+    title: "Steve Ward · AI Adoption & Enablement",
+    description:
+      "AI adoption is a teaching problem. Fifteen years of teaching adults, now applied to health IT and to building working AI tools.",
     url: "https://stevendward.com",
     siteName: "Steve Ward",
     type: "website",
