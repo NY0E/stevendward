@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/wand",
+      "destination": "https://stevendward.com/",
+      "permanent": false
+    }
+  ]
+}
